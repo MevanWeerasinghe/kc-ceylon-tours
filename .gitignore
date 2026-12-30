@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment files (never commit real secrets)
+.env
+.env.local
+.env.*.local
+api/.env
+web/.env.local
+
+# Build outputs
+api/dist/
+web/.next/
+web/out/
+*.tsbuildinfo
+
+# Local uploaded media runtime cache
+api/uploads/*
+!api/uploads/.gitkeep
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
