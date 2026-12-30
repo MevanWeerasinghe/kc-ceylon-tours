@@ -37,11 +37,11 @@ export function Navbar() {
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 group" onClick={() => setOpen(false)}>
+        <Link href="/" className="flex items-center group" onClick={() => setOpen(false)}>
           <img
-            src="/brand/logo.jpeg"
+            src="/brand/logo-horizontal.png"
             alt="KC Ceylon Tours"
-            className="h-12 w-auto object-contain mix-blend-lighten transition-transform duration-300 group-hover:scale-105"
+            className="h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </Link>
 

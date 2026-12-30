@@ -7,11 +7,13 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
-            <img
-              src="/brand/logo.jpeg"
-              alt="KC Ceylon Tours"
-              className="h-16 w-auto object-contain mix-blend-lighten"
-            />
+            <Link href="/" className="inline-block">
+              <img
+                src="/brand/logo-horizontal.png"
+                alt="KC Ceylon Tours"
+                className="h-11 w-auto object-contain"
+              />
+            </Link>
             <p className="text-sm leading-relaxed text-neutral-400">
               Premium Sri Lankan Destination Travel Company crafting elegant, authentic,
               trustworthy, and adventurous private journeys across the pearl of the Indian Ocean.

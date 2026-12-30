@@ -42,9 +42,9 @@ export default function AdminLoginPage() {
       <div className="relative z-10 w-full max-w-md rounded-3xl border border-[#D4AF37]/30 bg-[#0d0d0d] p-8 shadow-2xl">
         <div className="flex flex-col items-center text-center">
           <img
-            src="/brand/logo.jpeg"
+            src="/brand/logo-horizontal.png"
             alt="KC Ceylon Tours"
-            className="h-16 w-auto mix-blend-lighten"
+            className="h-12 sm:h-14 w-auto object-contain"
           />
           <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/15 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#F3D97A]">
             <Lock className="h-3 w-3" /> Content Management Portal

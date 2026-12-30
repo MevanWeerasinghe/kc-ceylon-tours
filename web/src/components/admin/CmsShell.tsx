@@ -76,9 +76,9 @@ export function CmsShell({ children }: { children: React.ReactNode }) {
         <div className="border-b border-white/10 pb-4">
           <Link href="/admin" className="block" onClick={() => setDrawerOpen(false)}>
             <img
-              src="/brand/logo.jpeg"
+              src="/brand/logo-horizontal.png"
               alt="KC Ceylon Tours"
-              className="h-12 w-auto mix-blend-lighten"
+              className="h-9 w-auto max-w-full object-contain"
             />
           </Link>
           <span className="mt-2.5 inline-block rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#F3D97A]">
@@ -151,9 +151,9 @@ export function CmsShell({ children }: { children: React.ReactNode }) {
       <div className="flex flex-1 flex-col min-w-0">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#D4AF37]/20 bg-[#0a0a0a]/95 px-4 backdrop-blur-md lg:hidden">
           <img
-            src="/brand/logo.jpeg"
+            src="/brand/logo-horizontal.png"
             alt="KC Ceylon Tours"
-            className="h-9 w-auto mix-blend-lighten"
+            className="h-8 w-auto object-contain"
           />
           <button
             type="button"
