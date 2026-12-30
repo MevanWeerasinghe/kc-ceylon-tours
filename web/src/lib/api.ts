@@ -1,14 +1,15 @@
-import {
-  FALLBACK_ACTIVITIES,
-  FALLBACK_DESTINATIONS,
-  FALLBACK_SITE,
-  FALLBACK_TESTIMONIALS,
-  FALLBACK_TOURS,
-} from "./fallbackData";
+import { getDemoDb } from "./demoStore";
 import type { Activity, Destination, SiteContent, Testimonial, Tour } from "./types";
 
-export const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+const CONFIGURED_API = (process.env.NEXT_PUBLIC_API_URL || "").trim().replace(/\/+$/, "");
+
+export function getApiBase(): string {
+  // In browser, if no external API URL is configured (e.g. Vercel instant preview), use same-origin /api/*
+  if (typeof window !== "undefined") {
+    return CONFIGURED_API;
+  }
+  return CONFIGURED_API;
+}
 
 export async function apiFetch<T>(
   path: string,
@@ -26,7 +27,8 @@ export async function apiFetch<T>(
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
+  const base = getApiBase();
+  const res = await fetch(`${base}${path}`, {
     ...options,
     headers,
     credentials: "include",
@@ -41,56 +43,82 @@ export async function apiFetch<T>(
 }
 
 export async function getPublicSiteContent(): Promise<SiteContent> {
+  if (!CONFIGURED_API) return getDemoDb().site;
   try {
     const data = await apiFetch<{ site: SiteContent }>("/api/site");
-    return data.site || FALLBACK_SITE;
+    return data.site || getDemoDb().site;
   } catch {
-    return FALLBACK_SITE;
+    return getDemoDb().site;
   }
 }
 
 export async function getPublicTours(type?: "round" | "day"): Promise<Tour[]> {
+  if (!CONFIGURED_API) {
+    const list = getDemoDb().tours.filter((t) => t.status === "published");
+    return type ? list.filter((t) => t.type === type) : list;
+  }
   try {
     const q = type ? `?type=${type}` : "";
     const data = await apiFetch<{ tours: Tour[] }>(`/api/tours${q}`);
     return data.tours;
   } catch {
-    return type ? FALLBACK_TOURS.filter((t) => t.type === type) : FALLBACK_TOURS;
+    const list = getDemoDb().tours.filter((t) => t.status === "published");
+    return type ? list.filter((t) => t.type === type) : list;
   }
 }
 
 export async function getTourBySlug(slug: string): Promise<Tour | null> {
+  if (!CONFIGURED_API) {
+    return (
+      getDemoDb().tours.find((t) => t.slug === slug) ||
+      getDemoDb().tours[0] ||
+      null
+    );
+  }
   try {
     const data = await apiFetch<{ tour: Tour }>(`/api/tours/${slug}`);
     return data.tour;
   } catch {
-    return FALLBACK_TOURS.find((t) => t.slug === slug) || FALLBACK_TOURS[0] || null;
+    return (
+      getDemoDb().tours.find((t) => t.slug === slug) ||
+      getDemoDb().tours[0] ||
+      null
+    );
   }
 }
 
 export async function getPublicDestinations(): Promise<Destination[]> {
+  if (!CONFIGURED_API) {
+    return getDemoDb().destinations.filter((d) => d.status === "published");
+  }
   try {
     const data = await apiFetch<{ destinations: Destination[] }>("/api/destinations");
     return data.destinations;
   } catch {
-    return FALLBACK_DESTINATIONS;
+    return getDemoDb().destinations.filter((d) => d.status === "published");
   }
 }
 
 export async function getPublicActivities(): Promise<Activity[]> {
+  if (!CONFIGURED_API) {
+    return getDemoDb().activities.filter((a) => a.status === "published");
+  }
   try {
     const data = await apiFetch<{ activities: Activity[] }>("/api/activities");
     return data.activities;
   } catch {
-    return FALLBACK_ACTIVITIES;
+    return getDemoDb().activities.filter((a) => a.status === "published");
   }
 }
 
 export async function getPublicTestimonials(): Promise<Testimonial[]> {
+  if (!CONFIGURED_API) {
+    return getDemoDb().testimonials.filter((t) => t.status === "published");
+  }
   try {
     const data = await apiFetch<{ testimonials: Testimonial[] }>("/api/testimonials");
     return data.testimonials;
   } catch {
-    return FALLBACK_TESTIMONIALS;
+    return getDemoDb().testimonials.filter((t) => t.status === "published");
   }
 }
