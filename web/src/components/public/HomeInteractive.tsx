@@ -90,7 +90,7 @@ export function HomeInteractive({
         </video>
 
         {/* Luxury Editorial Scrim */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/92 via-[#050505]/60 to-[#050505]/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/95 via-[#050505]/60 to-[#050505]/20" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/55" />
 
         {/* Audio Mute Toggle */}
@@ -313,7 +313,7 @@ export function HomeInteractive({
                     alt={dest.name}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/92 via-[#050505]/25 to-[#050505]/20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/95 via-[#050505]/25 to-[#050505]/20" />
 
                   <div className="absolute left-4 right-4 top-4 flex items-center justify-between gap-2">
                     <span className="rounded-full border border-[#D4AF37]/40 bg-[#050505]/70 px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#F3D97A] backdrop-blur-md">
@@ -400,7 +400,7 @@ export function HomeInteractive({
                 }}
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/92 via-[#050505]/25 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/95 via-[#050505]/25 to-transparent" />
 
               <div className="absolute inset-0 flex items-center justify-center">
                 <span className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#D4AF37] bg-[#050505]/70 text-[#F3D97A] shadow-xl backdrop-blur-md transition-transform group-hover:scale-110 group-hover:bg-[#D4AF37] group-hover:text-[#050505]">

@@ -65,7 +65,7 @@ export function DestinationsExplorer({ destinations }: { destinations: Destinati
                 alt={dest.name}
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/92 via-[#050505]/25 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/95 via-[#050505]/25 to-transparent" />
 
               <div className="absolute left-4 right-4 top-4 flex items-center justify-between gap-2">
                 <span className="rounded-full border border-[#D4AF37]/40 bg-[#050505]/70 px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#F3D97A] backdrop-blur-md">

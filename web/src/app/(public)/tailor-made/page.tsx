@@ -205,7 +205,7 @@ export default function TailorMadePage() {
                         alt={exp.id}
                         className="h-full w-full object-cover brightness-75 transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/92 via-[#050505]/25 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/95 via-[#050505]/25 to-transparent" />
                       <span
                         className={`absolute right-3.5 top-3.5 flex h-7 w-7 items-center justify-center rounded-full border transition-colors ${
                           sel

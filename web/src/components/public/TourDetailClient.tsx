@@ -294,7 +294,7 @@ export function TourDetailClient({ tour }: { tour: Tour }) {
       {/* Photo Lightbox Modal */}
       {lightboxIdx !== null && (
         <div
-          className="fixed inset-0 z-[95] flex items-center justify-center bg-black/92 p-4 backdrop-blur-xl"
+          className="fixed inset-0 z-[95] flex items-center justify-center bg-black/95 p-4 backdrop-blur-xl"
           onClick={() => setLightboxIdx(null)}
         >
           <button
