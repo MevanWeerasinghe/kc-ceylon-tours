@@ -58,18 +58,18 @@ export function Navbar() {
               : "bg-gradient-to-b from-[#050505]/95 via-[#050505]/60 to-transparent"
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center group" onClick={() => setOpen(false)}>
+          <Link href="/" className="flex shrink-0 items-center group" onClick={() => setOpen(false)}>
             <img
               src="/brand/logo-horizontal.png"
               alt="KC Ceylon Tours"
-              className="h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+              className="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
             />
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden xl:flex items-center gap-7">
+          <nav className="hidden xl:flex shrink-0 items-center gap-5 2xl:gap-7">
             {NAV_LINKS.map((item) => {
               const active =
                 item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -77,7 +77,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative text-[13.5px] font-medium tracking-wide transition-colors ${
+                  className={`relative whitespace-nowrap text-[13px] font-medium tracking-wide transition-colors ${
                     active ? "text-[#D4AF37]" : "text-neutral-200 hover:text-[#F3D97A]"
                   }`}
                 >
@@ -91,18 +91,18 @@ export function Navbar() {
           </nav>
 
           {/* Actions */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex shrink-0 items-center gap-2.5">
             <Link
               href="/admin"
               title="Content Management Portal"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-neutral-300 hover:border-[#D4AF37]/40 hover:text-[#F3D97A] transition-colors"
+              className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-neutral-300 hover:border-[#D4AF37]/40 hover:text-[#F3D97A] transition-colors"
             >
               <Lock className="h-3.5 w-3.5 text-[#D4AF37]" />
               CMS
             </Link>
             <Link
               href="/tailor-made"
-              className="btn-gold rounded-lg px-5 py-2.5 text-xs sm:text-sm tracking-wide"
+              className="btn-gold whitespace-nowrap rounded-lg px-4 py-2.5 text-xs sm:text-[13px] tracking-wide"
             >
               Plan Your Journey
             </Link>
@@ -114,7 +114,7 @@ export function Navbar() {
             aria-label="Toggle Menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#D4AF37]/30 bg-[#0e0e0e] text-white"
+            className="xl:hidden shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#D4AF37]/30 bg-[#0e0e0e] text-white"
           >
             {open ? <X className="h-5 w-5 text-[#D4AF37]" /> : <Menu className="h-5 w-5" />}
           </button>
